@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadarPrime</title>
+<style>
+body {
+ background: #081321;
+ color: white;
+ font-family: Arial, sans-serif;
+ padding: 20px;
+ max-width: 650px;
+ margin: auto;
+}
+h1 {color: #00e69a;}
+.card {
+ background: #142338;
+ padding: 20px;
+ border-radius: 15px;
+ margin: 15px 0;
+}
+input {
+ box-sizing: border-box;
+ width: 100%;
+ padding: 12px;
+ margin: 8px 0 16px;
+ border: 0;
+ border-radius: 8px;
+}
+button {
+ background: #00e69a;
+ color: #081321;
+ padding: 15px;
+ width: 100%;
+ border: 0;
+ border-radius: 8px;
+ font-weight: bold;
+}
+#resultado {
+ line-height: 1.8;
+ color: #00e69a;
+}
+small {color: #b0bfd0;}
+</style>
+</head>
+<body>
+
+<h1>◉ RadarPrime</h1>
+<p>Inteligência comercial e análise de oportunidades.</p>
+
+<div class="card">
+<h2>Configurações</h2>
+<p>ROI mínimo: 30%</p>
+<p>Entrega máxima: 48 horas</p>
+<p>Todas as categorias</p>
+<p>Sem limite de compra</p>
+</div>
+
+<div class="card">
+<h2>Analisador de oportunidades</h2>
+<form id="formulario">
+
+<label>Preço de compra (R$)</label>
+<input id="compra" type="number" min="0.01"
+step="0.01" value="100" required>
+
+<label>Frete (R$)</label>
+<input id="frete" type="number" min="0"
+step="0.01" value="10" required>
+
+<label>Preço de revenda (R$)</label>
+<input id="venda" type="number" min="0"
+step="0.01" value="199.90" required>
+
+<label>Taxas, impostos e demais custos (R$)</label>
+<input id="taxas" type="number" min="0"
+step="0.01" value="45" required>
+
+<label>Prazo de entrega (horas)</label>
+<input id="entrega" type="number" min="0"
+value="24" required>
+
+<button type="submit">ANALISAR OPORTUNIDADE</button>
+</form>
+<div id="resultado" aria-live="polite"></div>
+</div>
+
+<div class="card">
+<h2>Integrações</h2>
+<p>Mercado Livre: em configuração</p>
+<p>Shopee: pendente</p>
+<p>Amazon Seller: pendente</p>
+<p>Telegram: em configuração</p>
+</div>
+
+<small>
+RadarPrime — Demonstração funcional com dados
+simulados e preenchimento manual. Não realiza
+consultas reais aos marketplaces nesta versão.
+</small>
+
+<script>
+document.getElementById("formulario").onsubmit =
+function(event) {
+ event.preventDefault();
+
+ const n = id =>
+ document.getElementById(id).valueAsNumber;
+
+ const custo = n("compra") + n("frete");
+ const lucro = n("venda") - custo - n("taxas");
+ const roi = lucro / custo * 100;
+ const aprovado = roi >= 30 && n("entrega") <= 48;
+
+ document.getElementById("resultado").innerHTML =
+ "<h3>Resultado da análise</h3>" +
+ "Lucro estimado: R$ " + lucro.toFixed(2) +
+ "<br>ROI: " + roi.toFixed(2) + "%" +
+ "<br>" + (aprovado
+ ? "Atende aos filtros simulados"
+ : "Não atende aos filtros");
+};
+</script>
+
+</body>
+</html>
